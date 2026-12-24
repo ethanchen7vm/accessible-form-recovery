@@ -14,12 +14,16 @@
     "Resolved error removed",
     "Remaining link moves to places",
     "Valid fields preserved",
+    "Reset restores both errors and preserves the places hint",
     "Small screen after interaction · axe-core 4.14.1 automated WCAG A/AA rule subset"
   ],
   "captures": [
     "overview",
     "before",
     "after",
+    "focus",
+    "oneleft",
+    "success",
     "mobile"
   ]
 }

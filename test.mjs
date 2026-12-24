@@ -155,11 +155,13 @@ try {
   await key('Enter')
   await focusIs('email', 'First summary link moves to email')
   assert.equal(await $('#email').getAttribute('aria-describedby'), 'email-error')
+  await shot('focus')
   await fill('#email', 'sam@example.org')
   test((await $('#summary a').count()) === 1, 'Resolved error removed')
   assert.equal(await $('#email').getAttribute('aria-invalid'), null)
   await click('#summary a')
   await focusIs('places', 'Remaining link moves to places')
+  await shot('oneleft')
   await fill('#places', '3')
   await click('button[type=submit]')
   await wait('#result', 'Sam Lee')
@@ -168,13 +170,30 @@ try {
       (await $('#email').inputValue()) === 'sam@example.org',
     'Valid fields preserved',
   )
+  await shot('success')
   await click('[type=reset]')
   await click('[type=submit]')
 
+  test(
+    (await $('#summary a').count()) === 2 &&
+      (await $('#places').getAttribute('aria-describedby')) === 'hint places-error',
+    'Reset restores both errors and preserves the places hint',
+  )
   await viewport(390)
   await fit()
   await audit('Small screen after interaction')
   await shot('mobile')
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {
