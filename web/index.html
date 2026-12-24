@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Field Notes · Accessible form recovery · VerisMetric</title>
+    <meta
+      name="description"
+      content="Link error summaries to invalid fields and keep valid input intact across corrections."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 32 32">
+          <rect x="0" y="0" width="32" height="32" rx="9" fill="currentColor" />
+          <path
+            d="M7 24 15 8l4 9 3-5 5 12H7Z"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+          /></svg
+        >Field Notes
+      </div>
+      <a href="https://github.com/ethanchen7vm/accessible-form-recovery" id="source"
+        >Source &amp; tests ↗</a
+      >
+    </header>
+    <div hidden class="before" id="before">
+      Before repair · One generic message leaves the invalid fields unidentified.
+      <a href="./">Open repaired demo</a>
+    </div>
+    <main>
+      <div class="spread">
+        <section class="story">
+          <div class="eyebrow">Field workshop　/　Session 04</div>
+          <h1>Walking the coastline</h1>
+          <p>
+            Reserve a place for a small-group field sketching session. Try an incomplete entry,
+            then follow the error links.
+          </p>
+          <svg viewBox="0 0 500 246" aria-hidden="true" class="coast">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#e0e3cd" />
+                <stop offset="1" stop-color="#ffdaa0" />
+              </linearGradient>
+            </defs>
+            <rect width="500" height="246" fill="url(#sky)" />
+            <circle cx="341" cy="87" r="43" fill="#ec733e" />
+            <path d="M0 126h500v120H0" fill="#729795" />
+            <path
+              d="M255 149h162m-189 20h145m54 7h43m-186 18h135m-121 17h83m-11-74h20"
+              fill="none"
+              stroke="#f8e9cc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path d="M0 66 65 60 113 79 149 105 258 122 276 154 0 191Z" fill="#48685c" />
+            <path d="M0 130 55 108 124 146 193 152 239 209 375 246H0" fill="#26463b" />
+            <path d="M0 221 80 181 244 207 349 246H0" fill="#b5af6d" />
+            <path
+              d="M61 93 103 121 152 124 195 144M48 169l48-14 64 25"
+              stroke="#bed3ab"
+              stroke-width="2"
+              fill="none"
+            />
+            <path
+              d="m206 54 12 5 10-8m6 28 9 2 8-5"
+              stroke="#294435"
+              stroke-width="3"
+              fill="none"
+            />
+          </svg>
+          <div class="caption line"><span>North cove</span><span>09:30　/　2 hours</span></div>
+        </section>
+        <section class="panel">
+          <h2>Workshop registration</h2>
+          <p>All fields are required. Use sample details only.</p>
+          <div tabindex="-1" id="summary" aria-labelledby="summary-title" role="region" hidden>
+            <h3 id="summary-title"></h3>
+            <ul></ul>
+          </div>
+          <form novalidate autocomplete="off">
+            <label for="name">Name</label
+            ><input id="name" required maxlength="64" value="Sam Lee" />
+            <p class="error" id="name-error"></p>
+            <label for="email">Email</label
+            ><input type="email" id="email" required placeholder="sam@example.org" />
+            <p class="error" id="email-error"></p>
+            <label for="places">Places</label
+            ><span class="hint" id="hint">Choose 1 to 4 seats</span
+            ><input
+              type="text"
+              inputmode="numeric"
+              aria-describedby="hint"
+              id="places"
+              required
+              maxlength="2"
+            />
+            <p class="error" id="places-error"></p>
+            <div class="row">
+              <button type="submit" class="primary">Check reservation</button
+              ><button type="reset">Reset</button>
+            </div>
+          </form>
+          <p id="result" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>VerisMetric　/　10　·　Accessible form recovery</span
+      ><a id="compare" href="?baseline=1">Compare previous behavior ↗</a>
+    </footer>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

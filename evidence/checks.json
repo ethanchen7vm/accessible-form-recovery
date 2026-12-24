@@ -1,0 +1,25 @@
+{
+  "project": "accessible-form-recovery",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "Default view · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Initial view · axe-core 4.14.1 automated WCAG A/AA rule subset",
+    "Generic error reproduced",
+    "Two linked errors",
+    "Focus moves to summary",
+    "Two invalid fields · axe-core 4.14.1 automated WCAG A/AA rule subset",
+    "First summary link moves to email",
+    "Resolved error removed",
+    "Remaining link moves to places",
+    "Valid fields preserved",
+    "Small screen after interaction · axe-core 4.14.1 automated WCAG A/AA rule subset"
+  ],
+  "captures": [
+    "overview",
+    "before",
+    "after",
+    "mobile"
+  ]
+}
